@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Angebot – Luzi Cadonau</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 10pt;
+      color: #222;
+      background: #fff;
+      padding: 30px 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+    /* -------- Header -------- */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #1a5c2a;
+      padding-bottom: 16px;
+    }
+    .header-left h1 {
+      font-size: 15pt;
+      color: #1a5c2a;
+      font-weight: bold;
+    }
+    .header-left p {
+      font-size: 9pt;
+      color: #555;
+      line-height: 1.6;
+    }
+    .header-right {
+      text-align: right;
+      font-size: 9pt;
+      color: #444;
+      line-height: 1.7;
+    }
+    /* -------- Address block -------- */
+    .addresses {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .address-box {
+      width: 48%;
+    }
+    .address-box h3 {
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #888;
+      margin-bottom: 5px;
+    }
+    .address-box p {
+      font-size: 10pt;
+      line-height: 1.6;
+    }
+    /* -------- Subject -------- */
+    .subject-block {
+      margin-bottom: 22px;
+    }
+    .subject-block h2 {
+      font-size: 13pt;
+      color: #1a5c2a;
+      font-weight: bold;
+    }
+    .subject-block p {
+      font-size: 10pt;
+      color: #444;
+      margin-top: 4px;
+    }
+    /* -------- Intro text -------- */
+    .intro {
+      margin-bottom: 22px;
+      font-size: 10pt;
+      line-height: 1.6;
+    }
+    /* -------- Table -------- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6px;
+      font-size: 9.5pt;
+    }
+    thead th {
+      background-color: #1a5c2a;
+      color: #fff;
+      padding: 7px 8px;
+      text-align: left;
+    }
+    thead th.right { text-align: right; }
+    tbody tr:nth-child(even) { background-color: #f4f9f5; }
+    tbody td {
+      padding: 6px 8px;
+      vertical-align: top;
+      border-bottom: 1px solid #ddd;
+    }
+    tbody td.right { text-align: right; }
+    tbody td.center { text-align: center; }
+    .section-header td {
+      background-color: #e8f0ea;
+      font-weight: bold;
+      font-size: 9pt;
+      color: #1a5c2a;
+      padding: 5px 8px;
+    }
+    /* -------- Totals -------- */
+    .totals-table {
+      width: 340px;
+      margin-left: auto;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 10pt;
+    }
+    .totals-table td {
+      padding: 5px 8px;
+      border-bottom: 1px solid #ddd;
+    }
+    .totals-table td.label { color: #444; }
+    .totals-table td.amount { text-align: right; font-weight: bold; }
+    .totals-table tr.grand-total td {
+      background-color: #1a5c2a;
+      color: #fff;
+      font-size: 11pt;
+      font-weight: bold;
+      border: none;
+      padding: 8px;
+    }
+    .totals-table tr.grand-total td.amount { text-align: right; }
+    /* -------- Footer notes -------- */
+    .conditions {
+      margin-top: 28px;
+      font-size: 9pt;
+      color: #555;
+      border-top: 1px solid #ccc;
+      padding-top: 12px;
+      line-height: 1.7;
+    }
+    .conditions strong { color: #222; }
+    .footer-sig {
+      margin-top: 40px;
+      font-size: 10pt;
+    }
+    .footer-sig p { margin-bottom: 4px; }
+    .sig-line {
+      margin-top: 30px;
+      display: flex;
+      gap: 60px;
+    }
+    .sig-line div {
+      flex: 1;
+      border-top: 1px solid #999;
+      padding-top: 4px;
+      font-size: 9pt;
+      color: #666;
+    }
+    /* -------- Editable hints -------- */
+    .editable {
+      background: #fff9c4;
+      border: 1px dashed #f0a500;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-style: italic;
+      color: #a05000;
+    }
+    /* -------- Print -------- */
+    @media print {
+      body { padding: 10px 15px; }
+      .editable { background: none; border: none; font-style: normal; color: inherit; }
+      .print-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PRINT HINT -->
+<div class="print-hint" style="background:#fff3cd;border:1px solid #ffc107;padding:8px 12px;margin-bottom:20px;font-size:9pt;border-radius:4px;">
+  <strong>Bearbeitung:</strong> Gelb markierte Felder (<span class="editable">Beispiel</span>) bitte anpassen. Danach im Browser: <em>Datei → Drucken</em> oder <em>Speichern als PDF</em>.
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>Mehli Werkstatt Ilanz AG</h1>
+    <p>
+      Landtechnik und Motorgeräte · Kommunal- und Forstmaschinen<br>
+      Via Crappa Grossa 20D · 7130 Ilanz · Schweiz<br>
+      Tel.: <span class="editable">+41 XX XXX XX XX</span> · E-Mail: <span class="editable">info@mehli-werkstatt.ch</span>
+    </p>
+  </div>
+  <div class="header-right">
+    <strong style="font-size:11pt;">OFFERTE</strong><br>
+    Datum: 18.06.2026<br>
+    Angebots-Nr.: <span class="editable">2026-XXX</span><br>
+    Sachbearbeiter: <span class="editable">Name</span>
+  </div>
+</div>
+
+<!-- ADDRESSES -->
+<div class="addresses">
+  <div class="address-box">
+    <h3>Empfänger</h3>
+    <p>
+      <strong>Luzi Cadonau</strong><br>
+      Scuein<br>
+      7158 Waltensburg/Vuorz
+    </p>
+  </div>
+  <div class="address-box">
+    <h3>Bezug</h3>
+    <p>
+      Ladewagen Reparatur<br>
+      Seriennummer: 370 211<br>
+      Maschine: <span class="editable">Typ / Marke ergänzen</span>
+    </p>
+  </div>
+</div>
+
+<!-- SUBJECT -->
+<div class="subject-block">
+  <h2>Offerte Laderotor-Revision – Ladewagen SN 370 211</h2>
+  <p>Ersatzteile, Material und Arbeitsleistung gemäss nachfolgender Aufstellung</p>
+</div>
+
+<!-- INTRO -->
+<div class="intro">
+  <p>
+    Sehr geehrter Herr Cadonau<br><br>
+    Vielen Dank für Ihre Anfrage. Gerne unterbreiten wir Ihnen folgende Offerte für die
+    Revision des Laderotors an Ihrem Ladewagen (Seriennummer 370 211).
+    Die Arbeiten umfassen den Ausbau des Laderotors, den Ersatz der Lager, Steuerrollen,
+    des Zentralrohrs sowie aller betroffenen Verschleissteile und anschliessende Montage.
+  </p>
+</div>
+
+<!-- ITEMS TABLE -->
+<table>
+  <thead>
+    <tr>
+      <th style="width:34px;">Pos</th>
+      <th style="width:50px;" class="right">Menge</th>
+      <th>Bezeichnung</th>
+      <th style="width:100px;" class="right">Einzelpreis CHF</th>
+      <th style="width:100px;" class="right">Gesamt CHF</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- MATERIAL -->
+    <tr class="section-header">
+      <td colspan="5">MATERIAL / ERSATZTEILE</td>
+    </tr>
+
+    <tr>
+      <td>10</td>
+      <td class="center">1 St.</td>
+      <td>
+        Zentralrohr zu Laderotor<br>
+        <small style="color:#777;">Art.-Nr. 004072 · Ref. 133.201</small>
+      </td>
+      <td class="right">3'084.21</td>
+      <td class="right">3'084.21</td>
+    </tr>
+
+    <tr>
+      <td>20</td>
+      <td class="center">4 St.</td>
+      <td>
+        Lagerbock mit Lagerbüchse rechts<br>
+        <small style="color:#777;">Art.-Nr. 004076 · Ref. 133.206</small>
+      </td>
+      <td class="right">302.92</td>
+      <td class="right">1'211.68</td>
+    </tr>
+
+    <tr>
+      <td>30</td>
+      <td class="center">1 St.</td>
+      <td>
+        Abdeckblech rechts Bj. ab 2000, BL 860×75×2<br>
+        <small style="color:#777;">Art.-Nr. 001596 · Ref. 133.113</small>
+      </td>
+      <td class="right">48.37</td>
+      <td class="right">48.37</td>
+    </tr>
+
+    <tr>
+      <td>40</td>
+      <td class="center">3 St.</td>
+      <td>
+        Korbprofil Mitte, verzinkt ALW1 B=50, Aebi/Lindner, ab Bj. 2000<br>
+        <small style="color:#777;">Art.-Nr. 001594 · Ref. 133.108</small>
+      </td>
+      <td class="right">60.44</td>
+      <td class="right">181.32</td>
+    </tr>
+
+    <tr>
+      <td>50</td>
+      <td class="center">1 St.</td>
+      <td>
+        Sinterbronzelager links, gebohrt, D=65/55×70<br>
+        <small style="color:#777;">Art.-Nr. 011802 · Ref. 133.103 · (ggf. ausreiben erforderlich)</small>
+      </td>
+      <td class="right">159.68</td>
+      <td class="right">159.68</td>
+    </tr>
+
+    <tr>
+      <td>60</td>
+      <td class="center">1 St.</td>
+      <td>
+        Sinterbronzelager rechts, gebohrt, D=80/70×70<br>
+        <small style="color:#777;">Art.-Nr. 011805 · Ref. 133.102 · (ggf. ausreiben erforderlich)</small>
+      </td>
+      <td class="right">220.48</td>
+      <td class="right">220.48</td>
+    </tr>
+
+    <tr>
+      <td>70</td>
+      <td class="center">4 St.</td>
+      <td>
+        Lagerbüchse innen SY 55/60×40 PM 5540 SY mit Schmierbohrung<br>
+        <small style="color:#777;">Art.-Nr. 004075 · Ref. 133.205</small>
+      </td>
+      <td class="right">42.30</td>
+      <td class="right">169.20</td>
+    </tr>
+
+    <tr>
+      <td>80</td>
+      <td class="center">4 St.</td>
+      <td>
+        Steuerrolle NUTR 35, Original INA Germany<br>
+        <small style="color:#777;">Art.-Nr. 002862 · Ref. 103.140 / 133.204</small>
+      </td>
+      <td class="right">228.55</td>
+      <td class="right">914.20</td>
+    </tr>
+
+    <tr>
+      <td>90</td>
+      <td class="center">1 St.</td>
+      <td>
+        Laderotor für Hecklader, komplett montiert, Förderkämme 70×8 mm<br>
+        <small style="color:#777;">Art.-Nr. 001599 · Ref. 133.200</small>
+      </td>
+      <td class="right">14'210.15</td>
+      <td class="right">14'210.15</td>
+    </tr>
+
+    <tr>
+      <td>100</td>
+      <td class="center">1 St.</td>
+      <td>
+        Hubstange Li Ppu<br>
+        <small style="color:#777;">Art.-Nr. 001650 · Ref. 135.542</small>
+      </td>
+      <td class="right">61.72</td>
+      <td class="right">61.72</td>
+    </tr>
+
+    <!-- SPACER -->
+    <tr><td colspan="5" style="padding:4px;"></td></tr>
+
+    <!-- ARBEIT -->
+    <tr class="section-header">
+      <td colspan="5">ARBEITSLEISTUNG</td>
+    </tr>
+
+    <tr>
+      <td>110</td>
+      <td class="center"><span class="editable">ca. X Std.</span></td>
+      <td>
+        <strong>Ausbau und Einbau Laderotor</strong><br>
+        Demontage des Laderotors, Reinigung und Kontrolle aller Laufpartien.
+        Einpressen der neuen Sinterbronzelager (inkl. Ausreiben auf Mass),
+        Montage Lagerbücken, Steuerrollen und Zentralrohr.
+        Einbau des kompletten Laderotors, Einstellung und Funktionskontrolle.<br>
+        <small style="color:#777;">Stundensatz: CHF <span class="editable">95.00</span>/Std.</small>
+      </td>
+      <td class="right"><span class="editable">95.00</span></td>
+      <td class="right"><span class="editable">XXX.XX</span></td>
+    </tr>
+
+    <tr>
+      <td>120</td>
+      <td class="center"><span class="editable">pauschal</span></td>
+      <td>
+        <strong>Fahrt / Transport</strong><br>
+        <span class="editable">Anfahrt Werkstatt oder Hol- und Bringservice – nach Aufwand</span>
+      </td>
+      <td class="right"><span class="editable">–</span></td>
+      <td class="right"><span class="editable">XXX.XX</span></td>
+    </tr>
+
+  </tbody>
+</table>
+
+<!-- TOTALS -->
+<table class="totals-table">
+  <tr>
+    <td class="label">Zwischensumme Material</td>
+    <td class="amount">CHF 20'261.01</td>
+  </tr>
+  <tr>
+    <td class="label">Zwischensumme Arbeit</td>
+    <td class="amount">CHF <span class="editable">XXX.XX</span></td>
+  </tr>
+  <tr>
+    <td class="label">Nettobetrag</td>
+    <td class="amount">CHF <span class="editable">XX'XXX.XX</span></td>
+  </tr>
+  <tr>
+    <td class="label">MwSt. 8.1% auf CHF <span class="editable">XX'XXX.XX</span></td>
+    <td class="amount">CHF <span class="editable">X'XXX.XX</span></td>
+  </tr>
+  <tr class="grand-total">
+    <td>TOTAL inkl. MwSt.</td>
+    <td class="amount">CHF <span class="editable">XX'XXX.XX</span></td>
+  </tr>
+</table>
+
+<!-- CONDITIONS -->
+<div class="conditions">
+  <p>
+    <strong>Lieferfrist:</strong> <span class="editable">ca. 2–3 Wochen nach Auftragserteilung</span><br>
+    <strong>Zahlungsbedingungen:</strong> 30 Tage netto ab Rechnungsdatum<br>
+    <strong>Offertgültigkeit:</strong> 30 Tage ab Datum dieser Offerte<br>
+    <strong>Hinweis:</strong> Preise in CHF exkl. MwSt. Materialpreise basieren auf aktuellen Lieferantenpreisen und können bei längerer Lieferzeit Änderungen unterliegen.
+    Bei allfälligen Zusatzarbeiten (z.&nbsp;B. weitere Verschleissteile) erfolgt vorgängige Rücksprache.
+  </p>
+</div>
+
+<!-- SIGNATURE -->
+<div class="footer-sig">
+  <p>Für Rückfragen stehen wir Ihnen gerne zur Verfügung. Wir freuen uns auf Ihren Auftrag.</p>
+  <br>
+  <p>Freundliche Grüsse<br><strong>Mehli Werkstatt Ilanz AG</strong></p>
+  <div class="sig-line">
+    <div>Datum / Unterschrift Aussteller</div>
+    <div>Datum / Unterschrift Kunde (Auftragserteilung)</div>
+  </div>
+</div>
+
+</body>
+</html>
