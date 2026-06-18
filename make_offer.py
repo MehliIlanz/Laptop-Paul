@@ -94,7 +94,7 @@ normal_run(pr2, 'Datum:  18.06.2026', size=10)
 pr3 = rc.add_paragraph(); pr3.alignment = WD_ALIGN_PARAGRAPH.RIGHT
 normal_run(pr3, 'Offerten-Nr.:  ___________', size=10)
 pr4 = rc.add_paragraph(); pr4.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-normal_run(pr4, 'Sachbearbeiter:  ___________', size=10)
+normal_run(pr4, 'Sachbearbeiter:  Andreas Mehli', size=10)
 
 doc.add_paragraph()
 
